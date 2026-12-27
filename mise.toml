@@ -1,4 +1,5 @@
 [tools]
+"github:leptos-rs/cargo-leptos" = "0.3.14"
 shellcheck = "0.11.0"
 shfmt = "3.15.0"
 rust = { version = "1.100.1", profile = "minimal", components = [
@@ -6,7 +7,7 @@ rust = { version = "1.100.1", profile = "minimal", components = [
   "rustfmt",
   "rust-analyzer",
   "rust-src",
-], mr_boxington = true }
+], targets = ["wasm32-unknown-unknown"], mr_boxington = true }
 mr-boxington = "2.1.0"
 "aqua:nextest-rs/nextest/cargo-nextest" = "0.9.152"
 "github:deterministic-machines/deslop-please" = "0.2.0"
@@ -19,14 +20,17 @@ RUSTDOCFLAGS = "-D warnings"
 
 # Keep single commands and dependencies here. Put multi-command scripts in .mise/tasks/.
 [tasks]
+dev = "cargo leptos watch"
+"build:site" = "cargo leptos build --cargo-locked"
 check = { description = "Verify the workspace, Rust reviewer and shell tasks without model credentials", depends = [
   "check:rust",
+  "build:site",
   "check:traits-rust",
   "check:shell",
 ] }
 "check:shell" = { description = "Check Bash tasks", depends = ["lint:shell", "fmt:check:shell"] }
-"review:credentials:account" = { description = "Store the Clef account ID in macOS Keychain using a prompt", run = "varlock keychain set CLOUDFLARE_ACCOUNT_ID --project strict-rust-template --profile local", interactive = true }
-"review:credentials:token" = { description = "Store the Clef token in macOS Keychain using a masked prompt", run = "varlock keychain set CLOUDFLARE_API_TOKEN --project strict-rust-template --profile local", interactive = true }
+"review:credentials:account" = { description = "Store the Clef account ID in macOS Keychain using a prompt", run = "varlock keychain set CLOUDFLARE_ACCOUNT_ID --project strict-rust-leptos-template --profile local", interactive = true }
+"review:credentials:token" = { description = "Store the Clef token in macOS Keychain using a masked prompt", run = "varlock keychain set CLOUDFLARE_API_TOKEN --project strict-rust-leptos-template --profile local", interactive = true }
 "review:credentials:check" = { description = "Validate Clef credentials locally without inference", run = "varlock load --path tools/traits/ --agent" }
 "traits:proxy" = { description = "Start the Clef-only Varlock session (reads Keychain)", run = "varlock proxy start --path tools/traits/.env.schema", interactive = true }
 

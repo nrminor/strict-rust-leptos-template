@@ -12,3 +12,4 @@ for features in --all-features --no-default-features; do
   cargo doc --locked --workspace --no-deps "$features"
 done
 cargo build --locked --workspace
+cargo clippy --locked -p app -p frontend --target wasm32-unknown-unknown -- -D warnings

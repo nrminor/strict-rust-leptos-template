@@ -2,15 +2,29 @@
 resolver = "3"
 members = ["crates/*"]
 
+[[workspace.metadata.leptos]]
+name = "site"
+bin-package = "server"
+lib-package = "frontend"
+site-root = "target/site"
+style-file = "style.css"
+site-addr = "127.0.0.1:3000"
+reload-port = 3001
+
 [workspace.package]
 version = "0.0.0"
 edition = "2024"
 rust-version = "1.100.1"
 license = "MIT"
-repository = "https://github.com/nrminor/strict-rust-template"
+repository = "https://github.com/nrminor/strict-rust-leptos-template"
 publish = false
 
 [workspace.dependencies]
+greeting = { path = "crates/greeting" }
+leptos = "0.8.23"
+leptos_meta = "0.8.7"
+leptos_router = "0.8.17"
+app = { path = "crates/app" }
 proptest = { version = "1.12.0", default-features = false, features = ["std"] }
 
 [workspace.lints.rust]

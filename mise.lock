@@ -82,6 +82,12 @@ specifiers = ["3.24.0"]
 version = "0.2.0"
 backend = "github:deterministic-machines/deslop-please"
 specifiers = ["0.2.0"]
+unsupported_platforms = [
+    "macos-x64",
+    "macos-x64-baseline",
+    "windows-x64",
+    "windows-x64-baseline",
+]
 
 [tools."github:deterministic-machines/deslop-please"."platforms.linux-arm64"]
 checksum = "sha256:f53e7c4233e2b785d884ea876ee79a29236f0e95abc13d0d1dca91a190150362"
@@ -89,7 +95,31 @@ checksum_source = "mise-versions"
 url = "https://github.com/deterministic-machines/deslop-please/releases/download/v0.2.0/deslop-please-aarch64-unknown-linux-musl-v0.2.0.tar.gz"
 url_api = "https://api.github.com/repos/deterministic-machines/deslop-please/releases/assets/806387700"
 
+[tools."github:deterministic-machines/deslop-please"."platforms.linux-arm64-musl"]
+checksum = "sha256:f53e7c4233e2b785d884ea876ee79a29236f0e95abc13d0d1dca91a190150362"
+checksum_source = "mise-versions"
+url = "https://github.com/deterministic-machines/deslop-please/releases/download/v0.2.0/deslop-please-aarch64-unknown-linux-musl-v0.2.0.tar.gz"
+url_api = "https://api.github.com/repos/deterministic-machines/deslop-please/releases/assets/806387700"
+
 [tools."github:deterministic-machines/deslop-please"."platforms.linux-x64"]
+checksum = "sha256:af80470b3d7cccb7218e066f8d505d72492d00fc1736c5843955badbeef2ac0d"
+checksum_source = "mise-versions"
+url = "https://github.com/deterministic-machines/deslop-please/releases/download/v0.2.0/deslop-please-x86_64-unknown-linux-musl-v0.2.0.tar.gz"
+url_api = "https://api.github.com/repos/deterministic-machines/deslop-please/releases/assets/806387699"
+
+[tools."github:deterministic-machines/deslop-please"."platforms.linux-x64-baseline"]
+checksum = "sha256:af80470b3d7cccb7218e066f8d505d72492d00fc1736c5843955badbeef2ac0d"
+checksum_source = "mise-versions"
+url = "https://github.com/deterministic-machines/deslop-please/releases/download/v0.2.0/deslop-please-x86_64-unknown-linux-musl-v0.2.0.tar.gz"
+url_api = "https://api.github.com/repos/deterministic-machines/deslop-please/releases/assets/806387699"
+
+[tools."github:deterministic-machines/deslop-please"."platforms.linux-x64-musl"]
+checksum = "sha256:af80470b3d7cccb7218e066f8d505d72492d00fc1736c5843955badbeef2ac0d"
+checksum_source = "mise-versions"
+url = "https://github.com/deterministic-machines/deslop-please/releases/download/v0.2.0/deslop-please-x86_64-unknown-linux-musl-v0.2.0.tar.gz"
+url_api = "https://api.github.com/repos/deterministic-machines/deslop-please/releases/assets/806387699"
+
+[tools."github:deterministic-machines/deslop-please"."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:af80470b3d7cccb7218e066f8d505d72492d00fc1736c5843955badbeef2ac0d"
 checksum_source = "mise-versions"
 url = "https://github.com/deterministic-machines/deslop-please/releases/download/v0.2.0/deslop-please-x86_64-unknown-linux-musl-v0.2.0.tar.gz"
@@ -115,11 +145,35 @@ checksum_source = "mise-versions"
 url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735681"
 
+[tools."github:dmno-dev/varlock"."platforms.linux-arm64-musl"]
+checksum = "sha256:aaa6f08fcce7db30e6335034b51c42ee82307fe7c99c92d4ffae7ea261c5a9fe"
+checksum_source = "mise-versions"
+url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-linux-musl-arm64.tar.gz"
+url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735688"
+
 [tools."github:dmno-dev/varlock"."platforms.linux-x64"]
 checksum = "sha256:8800bc47a14b7e4372295ff079b943ee73c5ff95da48be1b08afdcb9b6ceba03"
 checksum_source = "mise-versions"
 url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-linux-x64.tar.gz"
 url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735680"
+
+[tools."github:dmno-dev/varlock"."platforms.linux-x64-baseline"]
+checksum = "sha256:8800bc47a14b7e4372295ff079b943ee73c5ff95da48be1b08afdcb9b6ceba03"
+checksum_source = "mise-versions"
+url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735680"
+
+[tools."github:dmno-dev/varlock"."platforms.linux-x64-musl"]
+checksum = "sha256:c0969cfdb4f30992d5a91bf550c4505866563aafc6ac77fc97592faae12db1fe"
+checksum_source = "mise-versions"
+url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-linux-musl-x64.tar.gz"
+url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735685"
+
+[tools."github:dmno-dev/varlock"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:c0969cfdb4f30992d5a91bf550c4505866563aafc6ac77fc97592faae12db1fe"
+checksum_source = "mise-versions"
+url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-linux-musl-x64.tar.gz"
+url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735685"
 
 [tools."github:dmno-dev/varlock"."platforms.macos-arm64"]
 checksum = "sha256:76f668c4776f7481b3545cf6b148ae6f0643a75a2f54c12dfcc20175e0c0e849"
@@ -133,10 +187,103 @@ checksum_source = "mise-versions"
 url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-macos-x64.tar.gz"
 url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735879"
 
+[tools."github:dmno-dev/varlock"."platforms.macos-x64-baseline"]
+checksum = "sha256:9ad4829fc96d24b02188879809248b01348839fefc44698857228714da164d05"
+checksum_source = "mise-versions"
+url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-macos-x64.tar.gz"
+url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735879"
+
+[tools."github:dmno-dev/varlock"."platforms.windows-x64"]
+checksum = "sha256:477d4b28e785bf5ea5d0c02d3d4a16bfd9121ead492b5ac16d2daa8e91442f3d"
+checksum_source = "mise-versions"
+url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-win-x64.zip"
+url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735910"
+
+[tools."github:dmno-dev/varlock"."platforms.windows-x64-baseline"]
+checksum = "sha256:477d4b28e785bf5ea5d0c02d3d4a16bfd9121ead492b5ac16d2daa8e91442f3d"
+checksum_source = "mise-versions"
+url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-win-x64.zip"
+url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735910"
+
+[[tools."github:leptos-rs/cargo-leptos"]]
+version = "0.3.14"
+backend = "github:leptos-rs/cargo-leptos"
+specifiers = ["0.3.14"]
+
+[tools."github:leptos-rs/cargo-leptos"."platforms.linux-arm64"]
+checksum = "sha256:1a5b5e5d7bbed8c2a6734e1cf935adcdaedb2a4931e34d534376680dcd112fd3"
+checksum_source = "mise-versions"
+url = "https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/leptos-rs/cargo-leptos/releases/assets/929729988"
+
+[tools."github:leptos-rs/cargo-leptos"."platforms.linux-arm64-musl"]
+checksum = "sha256:fb84ba5bc2cfa918beb46bf6bc39d328b7fe183d3a74fccf93028534c01ca4ce"
+checksum_source = "mise-versions"
+url = "https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/leptos-rs/cargo-leptos/releases/assets/929729996"
+
+[tools."github:leptos-rs/cargo-leptos"."platforms.linux-x64"]
+checksum = "sha256:469f02126c31c48d281d65bd095d518e8e99ac424685a170f1b9b551e36e764c"
+checksum_source = "mise-versions"
+url = "https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/leptos-rs/cargo-leptos/releases/assets/929752386"
+
+[tools."github:leptos-rs/cargo-leptos"."platforms.linux-x64-baseline"]
+checksum = "sha256:469f02126c31c48d281d65bd095d518e8e99ac424685a170f1b9b551e36e764c"
+checksum_source = "mise-versions"
+url = "https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/leptos-rs/cargo-leptos/releases/assets/929752386"
+
+[tools."github:leptos-rs/cargo-leptos"."platforms.linux-x64-musl"]
+checksum = "sha256:6e8491db0b740068368cffe06c7e0eac58aa2c7fafff28f2736087b60336affa"
+checksum_source = "mise-versions"
+url = "https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/leptos-rs/cargo-leptos/releases/assets/929752661"
+
+[tools."github:leptos-rs/cargo-leptos"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:6e8491db0b740068368cffe06c7e0eac58aa2c7fafff28f2736087b60336affa"
+checksum_source = "mise-versions"
+url = "https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/leptos-rs/cargo-leptos/releases/assets/929752661"
+
+[tools."github:leptos-rs/cargo-leptos"."platforms.macos-arm64"]
+checksum = "sha256:854b72d55d2df0350c507122e4d0e5f3eecccba11e118d67c3a4c4dc4f094b11"
+checksum_source = "mise-versions"
+url = "https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/leptos-rs/cargo-leptos/releases/assets/929729979"
+
+[tools."github:leptos-rs/cargo-leptos"."platforms.macos-x64"]
+checksum = "sha256:d75607c243d441e4119d758d9217050adf54de3a14672f960f7f7a28a7357e64"
+checksum_source = "mise-versions"
+url = "https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/leptos-rs/cargo-leptos/releases/assets/929752427"
+
+[tools."github:leptos-rs/cargo-leptos"."platforms.macos-x64-baseline"]
+checksum = "sha256:d75607c243d441e4119d758d9217050adf54de3a14672f960f7f7a28a7357e64"
+checksum_source = "mise-versions"
+url = "https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/leptos-rs/cargo-leptos/releases/assets/929752427"
+
+[tools."github:leptos-rs/cargo-leptos"."platforms.windows-x64"]
+checksum = "sha256:13c333e9110f9cad2165e59518a55a3e303f1f6435cc1a3f0006fbb3dfa04e1f"
+checksum_source = "mise-versions"
+url = "https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/leptos-rs/cargo-leptos/releases/assets/929752314"
+
+[tools."github:leptos-rs/cargo-leptos"."platforms.windows-x64-baseline"]
+checksum = "sha256:13c333e9110f9cad2165e59518a55a3e303f1f6435cc1a3f0006fbb3dfa04e1f"
+checksum_source = "mise-versions"
+url = "https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/leptos-rs/cargo-leptos/releases/assets/929752314"
+
 [[tools.mr-boxington]]
 version = "2.1.0"
 backend = "packslip:github.com/jdx/mr-boxington"
 specifiers = ["2.1.0"]
+unsupported_platforms = [
+    "macos-x64",
+    "macos-x64-baseline",
+]
 
 [tools.mr-boxington."platforms.linux-arm64"]
 checksum = "sha256:04a6f894943f61370baee2dae5d8fa90c442cbbac95c4c045f3a114cc902a58d"
@@ -191,6 +338,7 @@ specifiers = ["1.100.1"]
 [tools.rust.options]
 components = "clippy,rust-analyzer,rust-src,rustfmt"
 profile = "minimal"
+targets = "wasm32-unknown-unknown"
 
 [[tools.shellcheck]]
 version = "0.11.0"
