@@ -35,10 +35,9 @@
 !/tools/traits-rs-experimental/tests/**/
 !/tools/traits-rs-experimental/tests/**/*.rs
 !/tools/traits-rs-experimental/tests/**/*.proptest-regressions
-!/tools/traits/
-!/tools/traits/.env.schema
-!/tools/traits/ci/
-!/tools/traits/ci/.env.schema
+!/tools/traits-rs-experimental/.env.schema
+!/tools/traits-rs-experimental/ci/
+!/tools/traits-rs-experimental/ci/.env.schema
 
 !/crates/
 !/crates/*/
