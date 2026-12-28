@@ -13,6 +13,7 @@ crate-type = ["cdylib", "rlib"]
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 app.workspace = true
 leptos = { workspace = true, features = ["hydrate"] }
+console_error_panic_hook = "0.1.7"
 wasm-bindgen = "0.2.131"
 
 [lints]

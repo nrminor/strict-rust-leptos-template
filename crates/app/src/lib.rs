@@ -1,8 +1,7 @@
 //! Routes shared by the Axum server and the browser.
 
-use greeting::greet;
 use leptos::prelude::*;
-use leptos_meta::{Stylesheet, Title, provide_meta_context};
+use leptos_meta::{Link, Stylesheet, Title, provide_meta_context};
 use leptos_router::{
     StaticSegment,
     components::{Route, Router, Routes},
@@ -13,13 +12,14 @@ use leptos_router::{
 pub fn root() -> impl IntoView {
     provide_meta_context();
     view! {
-        <Stylesheet id="leptos" href="/pkg/site.css"/>
-        <Title text="Greetings"/>
+        <Stylesheet id="leptos" href="/pkg/site.css" />
+        <Title text="Welcome to Leptos" />
+        <Link rel="icon" href="/favicon.ico" />
         <Router>
             <main>
                 <Routes fallback=|| "Page not found">
-                    <Route path=StaticSegment("") view=Home/>
-                    <Route path=StaticSegment("about") view=About/>
+                    <Route path=StaticSegment("") view=Home />
+                    <Route path=StaticSegment("about") view=About />
                 </Routes>
             </main>
         </Router>
@@ -28,11 +28,15 @@ pub fn root() -> impl IntoView {
 
 #[component]
 fn Home() -> impl IntoView {
-    let name = RwSignal::new(String::from("Ada"));
+    let count = RwSignal::new(0_u32);
     view! {
-        <h1>{move || name.with(|value| greet(value))}</h1>
-        <label>"Name "<input bind:value=name/></label>
-        <p><a href="/about">"About this example"</a></p>
+        <h1>"Welcome to Leptos!"</h1>
+        <button on:click=move |_| {
+            count.update(|n| *n = n.saturating_add(1));
+        }>"Click Me: " {count}</button>
+        <p>
+            <a href="/about">"About this example"</a>
+        </p>
     }
 }
 
@@ -40,7 +44,7 @@ fn Home() -> impl IntoView {
 fn About() -> impl IntoView {
     view! {
         <h1>"About"</h1>
-        <p>"A Leptos signal updates the greeting as you type."</p>
+        <p>"Axum renders the page and Leptos hydrates the counter in the browser."</p>
         <a href="/">"Home"</a>
     }
 }

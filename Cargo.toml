@@ -7,7 +7,10 @@ name = "site"
 bin-package = "server"
 lib-package = "frontend"
 site-root = "target/site"
-style-file = "style.css"
+style-file = "style/main.scss"
+assets-dir = "public"
+end2end-cmd = "pnpm exec playwright test"
+end2end-dir = "end2end"
 site-addr = "127.0.0.1:3000"
 reload-port = 3001
 
@@ -20,7 +23,6 @@ repository = "https://github.com/nrminor/strict-rust-leptos-template"
 publish = false
 
 [workspace.dependencies]
-greeting = { path = "crates/greeting" }
 leptos = "0.8.23"
 leptos_meta = "0.8.7"
 leptos_router = "0.8.17"
