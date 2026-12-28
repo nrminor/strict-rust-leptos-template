@@ -27,8 +27,8 @@ check = { description = "Verify the workspace, Rust reviewer and shell tasks wit
 "check:shell" = { description = "Check Bash tasks", depends = ["lint:shell", "fmt:check:shell"] }
 "review:credentials:account" = { description = "Store the Clef account ID in macOS Keychain using a prompt", run = "varlock keychain set CLOUDFLARE_ACCOUNT_ID --project strict-rust-template --profile local", interactive = true }
 "review:credentials:token" = { description = "Store the Clef token in macOS Keychain using a masked prompt", run = "varlock keychain set CLOUDFLARE_API_TOKEN --project strict-rust-template --profile local", interactive = true }
-"review:credentials:check" = { description = "Validate Clef credentials locally without inference", run = "varlock load --path tools/traits/ --agent" }
-"traits:proxy" = { description = "Start the Clef-only Varlock session (reads Keychain)", run = "varlock proxy start --path tools/traits/.env.schema", interactive = true }
+"review:credentials:check" = { description = "Validate Clef credentials locally without inference", run = "varlock load --path tools/traits-rs-experimental/ --agent" }
+"traits:proxy" = { description = "Start the Clef-only Varlock session (reads Keychain)", run = "varlock proxy start --path tools/traits-rs-experimental/.env.schema", interactive = true }
 
 build = { description = "Build the Rust workspace", run = "cargo build --locked --workspace" }
 test = { description = "Run Rust workspace tests and doctests", run = "cargo test --locked --workspace" }

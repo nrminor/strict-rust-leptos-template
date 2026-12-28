@@ -42,7 +42,7 @@ The Rust reviewer applies the project's `.agents/traits/rust-*.md` rules to Rust
 
 The diff selects files, not lines. Local review compares the working tree with the common ancestor of `main` and `HEAD` and includes eligible untracked files. PR review compares the pinned head with its merge base. Both review whole files in excerpts of up to 200 lines. A new commit does not reset the comparison.
 
-For local review on macOS, replace `strict-rust-template` in `tools/traits/.env.schema` and the Keychain tasks in `mise.toml` with your project's name. In a trusted checkout, store the credentials once and start a Clef-only proxy:
+For local review on macOS, replace `strict-rust-template` in `tools/traits-rs-experimental/.env.schema` and the Keychain tasks in `mise.toml` with your project's name. In a trusted checkout, store the credentials once and start a Clef-only proxy:
 
 ```sh
 mise run review:credentials:account
